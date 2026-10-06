@@ -152,6 +152,7 @@ set nowrap              " do not force word wrapping on (does not put hard retur
 set linebreak           " does not breakup words
 set nojoinspaces        " avoids inserting two spaces when joining lines
 set diffopt+=vertical   " enable vertical diffs by default
+set listchars=nbsp:+,trail:-
 
 set encoding=utf-8      " set encoding to Unicode by default
 
@@ -193,6 +194,12 @@ set clipboard=unnamed   " all yanking goes to clipboard
 :if !exists("autocommands_loaded")
     : let autocommands_loaded =1
     :filetype on        " enables file type detection.
+
+    " Instantly convert NBSP to a standard space as you type
+    inoremap <Char-0x00A0> <Space>
+
+    " replace all Non-Breaking Spaces with regular spaces on save
+    autocmd BufWritePre * silent! %s/\%u00a0/ /ge
 
     " remove trailing spaces on save
     au BufWritePost * call DeleteTrailingSpaces()
