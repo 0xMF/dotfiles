@@ -111,6 +111,8 @@ map <Nul>    <PageUp>
 imap <Nul>    <Space>
 "#-
 
+map <C-x>s :w<CR>
+imap <C-x>s <Esc>:w<CR>
 
 :imap <A-BS> <ESC>ua|                   " --ditto-- in insert mode
 ":imap <C-D> <Esc>ldea|                  " --ditto-- in insert mode
@@ -220,6 +222,8 @@ imap <Nul>    <Space>
 :map <C-w>_ <Esc>:resize<CR>
 :map <C-w>o <Esc><C-w>p<CR>
 :imap <C-w>o <Esc><C-w>p<CR>a
+:map <C-w>w :resize<CR>
+:imap <C-w>w <Esc>:resize<CR>a
 
 " window rotate
 :map <C-w><C-a>  <C-w>r
